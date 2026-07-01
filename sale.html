@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ưu Đãi Đặc Biệt Hôm Nay – SKILL KIT SP SỐ (Chỉ 149.000₫)</title>
+  <meta name="description" content="Trọn bộ Skill Kit SP Số + 4 quà tặng giá trị hơn 20 triệu, chỉ hôm nay 149.000₫" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .sale-topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,8,18,0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px var(--space-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+    }
+    .sale-topbar-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-family: var(--font-display); }
+    .sale-topbar-logo .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .sale-countdown-badge { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--accent-light); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); padding: 6px 14px; border-radius: var(--radius-full); }
+
+    .price-block { text-align: center; margin: var(--space-xl) 0; }
+    .price-old { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
+    .price-new { font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; }
+    .price-badge-off { display: inline-block; margin-top: 6px; font-size: 0.85rem; font-weight: 700; color: #6EE7B7; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 4px 14px; border-radius: var(--radius-full); }
+
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg); }
+    .trust-item { font-size: 0.85rem; color: var(--text-secondary); }
+
+    .bonus-grid { display: flex; flex-direction: column; gap: var(--space-lg); max-width: 760px; margin: 0 auto; }
+    .bonus-card { display: flex; gap: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border-subtle); }
+    .bonus-icon { width: 56px; height: 56px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .bonus-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
+    .bonus-value { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
+    .bonus-value strike { color: var(--text-muted); }
+    .bonus-value .free { color: #6EE7B7; font-weight: 700; }
+    .bonus-preview-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .bonus-preview-links a { font-size: 0.75rem; color: var(--text-accent); background: rgba(124,58,237,0.1); border: 1px solid var(--border-accent); padding: 4px 10px; border-radius: var(--radius-full); text-decoration: none; }
+    .bonus-preview-links a:hover { background: rgba(124,58,237,0.2); }
+
+    .total-value-banner { text-align: center; max-width: 760px; margin: var(--space-xl) auto 0; padding: var(--space-lg); border-radius: var(--radius-lg); border: 1px dashed var(--border-accent); background: rgba(124,58,237,0.06); }
+
+    .payment-card { max-width: 380px; margin: 0 auto; background: #fff; color: #1A1A2E; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-glow); }
+    .payment-card-header { text-align: center; padding: var(--space-lg) var(--space-lg) var(--space-md); font-size: 1rem; font-weight: 700; color: #444; }
+    .payment-card-account { text-align: center; padding: 0 var(--space-lg) var(--space-md); border-bottom: 1px solid #eee; }
+    .payment-card-account .name { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
+    .payment-card-account .number { font-size: 1.3rem; color: #333; margin-top: 4px; }
+    .payment-card-badges { display: flex; justify-content: center; gap: var(--space-md); align-items: center; padding: var(--space-md) 0; font-weight: 800; }
+    .payment-card-badges .vietqr { color: #E4002B; }
+    .payment-card-badges .napas { color: #0072BC; }
+    .payment-card-qr { display: flex; justify-content: center; padding: 0 var(--space-lg) var(--space-md); }
+    .payment-card-qr img { width: 100%; max-width: 260px; border-radius: 12px; border: 1px solid #eee; }
+    .payment-card-qr-fallback { width: 100%; max-width: 260px; aspect-ratio: 1; border: 2px dashed #ccc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.78rem; color: #888; padding: var(--space-md); }
+    .payment-card-amount { text-align: center; padding: var(--space-md) var(--space-lg) var(--space-xl); }
+    .payment-card-amount .amount { font-size: 1.6rem; font-weight: 800; color: #1A1A2E; }
+    .payment-card-amount .note { font-size: 0.85rem; color: #777; margin-top: 4px; }
+
+    .payment-instructions { max-width: 460px; margin: var(--space-lg) auto 0; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; text-align: center; }
+    .copy-account-btn { display: block; margin: var(--space-md) auto 0; }
+
+    .zalo-confirm-box { max-width: 460px; margin: var(--space-xl) auto 0; padding: var(--space-lg); border-radius: var(--radius-lg); background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.25); text-align: center; }
+    .zalo-confirm-box .step-label { font-size: 0.78rem; font-weight: 700; color: #6EE7B7; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .zalo-confirm-box p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: var(--space-md) }
+    .btn-zalo { background: #0068FF; color: #fff; }
+    .btn-zalo:hover { background: #0057D9; }
+
+    .sticky-buy-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: rgba(8,8,18,0.95); backdrop-filter: blur(16px); border-top: 1px solid var(--border-subtle); padding: 10px var(--space-lg); display: none; align-items: center; justify-content: space-between; gap: var(--space-md); }
+
+    @media (max-width: 720px) {
+      .sticky-buy-bar { display: flex; }
+      body { padding-bottom: 70px; }
+      .price-new { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body data-page="sale">
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loading-screen">
+  <div class="loading-logo">✦ SKILL KIT SP SỐ</div>
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- Top bar -->
+<div class="sale-topbar">
+  <a href="index.html" class="sale-topbar-logo" style="text-decoration:none;color:var(--text-primary)">
+    <span class="icon">✦</span> SKILL KIT SP SỐ
+  </a>
+  <div class="sale-countdown-badge">⏰ Ưu đãi kết thúc sau: <span id="countdown"></span></div>
+</div>
+
+<!-- Hero / Offer -->
+<section class="section" style="padding-top:var(--space-2xl)">
+  <div class="container" style="max-width:720px;text-align:center">
+    <span class="badge badge-gold reveal">🔥 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+    <h1 class="font-display reveal" style="font-size:2.2rem;font-weight:800;margin:var(--space-md) 0">
+      Trọn Bộ <span class="text-gradient">SKILL KIT SP SỐ</span><br>+ 4 Quà Tặng Giá Trị
+    </h1>
+    <p class="reveal" style="color:var(--text-secondary);font-size:1rem">
+      Đóng gói, thiết kế và bán sản phẩm số chuyên nghiệp — mua hôm nay nhận trọn bộ khóa học + 4 quà tặng công cụ AI trị giá gần <strong style="color:var(--text-primary)">15.000.000₫</strong>, hoàn toàn miễn phí.
+    </p>
+
+    <div class="price-block reveal">
+      <div class="price-old">Giá trị thực: 5.999.999₫</div>
+      <div class="price-new">149.000₫</div>
+      <span class="price-badge-off">Tiết kiệm 97%</span>
+    </div>
+
+    <a href="#payment" class="btn btn-gold btn-lg btn-cta-pulse" style="justify-content:center">
+      👉 Thanh Toán Ngay – Xem Mã QR
+    </a>
+
+    <div class="trust-row reveal">
+      <span class="trust-item">✅ Truy cập trọn đời</span>
+      <span class="trust-item">✅ Nhận quà ngay sau thanh toán</span>
+      <span class="trust-item">✅ Hỗ trợ 1-1</span>
+      <span class="trust-item">✅ Hoàn tiền 7 ngày</span>
+    </div>
+  </div>
+</section>
+
+<!-- Bonus stack -->
+<section class="section" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="badge badge-primary">🎁 Ưu Đãi Kèm Theo</span>
+      <h2>Mua Hôm Nay Được Tặng Kèm<br>4 Quà Tặng Giá Trị</h2>
+    </div>
+
+    <div class="bonus-grid">
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🤖</div>
+        <div style="flex:1">
+          <div class="bonus-title">Quà 1: Khóa Học Hệ Sinh Thái Gemini</div>
+          <div class="bonus-value"><strike>Giá trị: 5.000.000₫</strike> <span class="free">— Miễn phí</span></div>
+          <p style="font-size:0.85rem;color:var(--text-secondary)">Trọn bộ video hướng dẫn khai thác hệ sinh thái Gemini để tăng tốc quy trình tạo sản phẩm số.</p>
+          <div class="bonus-preview-links">
+            <a href="https://youtu.be/VaMPk3gQjA8?si=QG7emEziBQ2d9Uri" target="_blank" rel="noopener">▶ Bài 1</a>
+            <a href="https://youtu.be/VPCdSIPhW4A?si=J74ZkOP0laX-UXm8" target="_blank" rel="noopener">▶ Bài 2</a>
+            <a href="https://youtu.be/fCXrCp0DMMw?si=0R-xfWqIBKJyLZKz" target="_blank" rel="noopener">▶ Bài 3</a>
+            <a href="https://youtu.be/8rRmYcQU5Dg?si=PHQGE_6crcomNVD-" target="_blank" rel="noopener">▶ Bài 4</a>
+            <a href="https://youtu.be/kKzod7YB5_8?si=_CyizMJPu3FH_uCs" target="_blank" rel="noopener">▶ Bài 5</a>
+            <a href="https://youtu.be/SrTnkJVv0mE?si=CCkQTiYhfF880sbT" target="_blank" rel="noopener">▶ Bài 6</a>
+            <a href="https://youtu.be/qHcak2DyIIk?si=lhxUm2v1xIJ4Ld1k" target="_blank" rel="noopener">▶ Bài 7</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🎙️</div>
+        <div style="flex:1">
+          <div class="bonus-title">Quà 2: App Tạo Giọng Đọc AI</div>
+          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike> <span class="free">— Miễn phí</span></div>
+          <p style="font-size:0.85rem;color:var(--text-secondary)">Công cụ chuyển văn bản thành giọng đọc tự nhiên, dùng để lồng tiếng cho ebook, video, quảng cáo.</p>
+        </div>
+      </div>
+
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🧩</div>
+        <div style="flex:1">
+          <div class="bonus-title">Quà 3: Bộ 111 Trợ Lý AI</div>
+          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike> <span class="free">— Miễn phí</span></div>
+          <p style="font-size:0.85rem;color:var(--text-secondary)">Bộ sưu tập 111 prompt/trợ lý AI dựng sẵn phục vụ content, marketing, chăm sóc khách hàng.</p>
+        </div>
+      </div>
+
+      <div class="bonus-card reveal">
+        <div class="bonus-icon">🎬</div>
+        <div style="flex:1">
+          <div class="bonus-title">Quà 4: Quy Trình Tạo Video KOL AI</div>
+          <div class="bonus-value"><strike>Giá trị: 3.999.999₫</strike> <span class="free">— Miễn phí</span></div>
+          <p style="font-size:0.85rem;color:var(--text-secondary)">Quy trình từng bước tạo video KOL ảo bằng AI để quảng bá sản phẩm số không cần lộ diện.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-value-banner reveal">
+      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px">TỔNG GIÁ TRỊ BẠN NHẬN ĐƯỢC</div>
+      <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800">
+        5.999.999₫ + 5.000.000₫ + 3.000.000₫ + 3.000.000₫ + 3.999.999₫ = <span class="text-gradient">20.999.998₫</span>
+      </div>
+      <div style="margin-top:8px;font-size:0.95rem">Hôm nay bạn chỉ trả <strong style="color:var(--accent-light)">149.000₫</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- Payment -->
+<section class="section" id="payment">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="badge badge-gold">💳 Thanh Toán</span>
+      <h2>Quét Mã QR Để<br>Hoàn Tất Đơn Hàng</h2>
+      <p>Chuyển khoản đúng số tiền bên dưới để hệ thống xác nhận nhanh nhất</p>
+    </div>
+
+    <div class="payment-card reveal">
+      <div class="payment-card-header">Scan mã để chuyển khoản</div>
+      <div class="payment-card-account">
+        <div class="name">NGUYỄN VĂN PHƯỜNG</div>
+        <div class="number">10199683271 · TPBank</div>
+      </div>
+      <div class="payment-card-badges">
+        <span class="vietqr">VietQR</span>
+        <span class="napas">napas 247</span>
+      </div>
+      <div class="payment-card-qr">
+        <img id="payment-qr-img" src=""
+             alt="Mã QR thanh toán 149.000 VND tới NGUYEN VAN PHUONG - TPBank 10199683271"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'payment-card-qr-fallback',textContent:'Không tải được mã QR (mất kết nối mạng). Vui lòng thử lại hoặc chuyển khoản thủ công theo số tài khoản bên dưới.'}))" />
+      </div>
+      <div class="payment-card-amount">
+        <div class="amount">149,000 VND</div>
+        <div class="note">Nội dung CK: <strong id="order-code-text">SKS…</strong> (giữ nguyên, đừng chỉnh sửa)</div>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary copy-account-btn" id="copy-account-btn">📋 Copy Số Tài Khoản: 10199683271 (TPBank)</button>
+
+    <p class="payment-instructions" id="payment-status-text">
+      🔄 Đang chờ chuyển khoản... hệ thống tự động kiểm tra mỗi 3 giây, không cần thao tác gì thêm.
+    </p>
+
+    <div id="payment-success" class="zalo-confirm-box reveal" style="display:none;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3)">
+      <div class="step-label" style="color:#6EE7B7">🎉 Thanh Toán Thành Công</div>
+      <p>Hệ thống đã tự động xác nhận giao dịch của bạn. Mã truy cập khóa học + 4 quà tặng đã sẵn sàng.</p>
+      <a href="courses.html" class="btn btn-gold btn-lg" style="justify-content:center;width:100%">🚀 Vào Học Ngay</a>
+    </div>
+
+    <div id="payment-manual-fallback" class="zalo-confirm-box reveal">
+      <div class="step-label">💬 Chuyển Khoản Xong Mà Chưa Thấy Xác Nhận?</div>
+      <p>Chụp lại bill và gửi qua Zalo để admin duyệt thủ công trong vòng 5 phút.</p>
+      <a href="https://zalo.me/0988517761" target="_blank" rel="noopener" class="btn btn-zalo btn-lg" style="justify-content:center;width:100%">
+        💬 Gửi Bill Qua Zalo: 0988 517 761
+      </a>
+      <p style="margin-top:var(--space-sm);font-size:0.78rem;color:var(--text-muted)">
+        Hoặc email <a href="mailto:hello@skillkitsoso.vn" style="color:var(--text-accent)">hello@skillkitsoso.vn</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:var(--space-xl) 0;text-align:center;color:var(--text-muted);font-size:0.8rem;border-top:1px solid var(--border-subtle)">
+  © 2026 SKILL KIT SP SỐ · <a href="index.html" style="color:var(--text-muted)">Về trang chủ</a>
+</footer>
+
+<!-- Sticky mobile buy bar -->
+<div class="sticky-buy-bar">
+  <span style="font-weight:800">149.000₫</span>
+  <a href="#payment" class="btn btn-gold btn-sm">Thanh Toán Ngay</a>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const SALE_BANK = 'TPBank';
+  const SALE_ACCOUNT = '10199683271';
+  const SALE_AMOUNT = 149000;
+  const SALE_HOLDER = 'NGUYEN VAN PHUONG';
+  const POLL_INTERVAL_MS = 3000;
+
+  function getOrderCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = sessionStorage.getItem('sks_order_code');
+    if (code) return code;
+    code = '';
+    for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    sessionStorage.setItem('sks_order_code', code);
+    return code;
+  }
+
+  function buildQrUrl(orderCode) {
+    const des = encodeURIComponent(`SKS${orderCode}`);
+    return `https://vietqr.app/img?acc=${SALE_ACCOUNT}&bank=${encodeURIComponent(SALE_BANK)}&amount=${SALE_AMOUNT}&des=${des}&template=compact&holder=${encodeURIComponent(SALE_HOLDER)}`;
+  }
+
+  function markPaymentSuccess() {
+    const statusText = document.getElementById('payment-status-text');
+    const successBox = document.getElementById('payment-success');
+    const fallbackBox = document.getElementById('payment-manual-fallback');
+    if (statusText) statusText.style.display = 'none';
+    if (successBox) successBox.style.display = 'block';
+    if (fallbackBox) fallbackBox.style.display = 'none';
+  }
+
+  async function pollOrderStatus(orderCode) {
+    try {
+      const res = await fetch(`/api/check-order?code=${orderCode}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.paid) {
+        markPaymentSuccess();
+        clearInterval(window._skPollTimer);
+      }
+    } catch (e) {
+      // API chưa sẵn sàng (vd đang chạy local, chưa deploy Vercel) - bỏ qua, không chặn UI
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initCountdown();
+    initScrollReveal();
+
+    const orderCode = getOrderCode();
+    const orderCodeText = document.getElementById('order-code-text');
+    if (orderCodeText) orderCodeText.textContent = `SKS${orderCode}`;
+
+    const qrImg = document.getElementById('payment-qr-img');
+    if (qrImg) qrImg.src = buildQrUrl(orderCode);
+
+    window._skPollTimer = setInterval(() => pollOrderStatus(orderCode), POLL_INTERVAL_MS);
+    pollOrderStatus(orderCode);
+
+    const copyBtn = document.getElementById('copy-account-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(SALE_ACCOUNT).then(() => {
+          showPortalAlert('📋 Đã copy số tài khoản!', 'success');
+        });
+      });
+    }
+  });
+</script>
+</body>
+</html>

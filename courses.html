@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Viên – SKILL KIT SP SỐ</title>
+  <meta name="description" content="Cổng học trực tuyến dành cho học viên SKILL KIT SP SỐ" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-page="portal" style="overflow:hidden">
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loading-screen">
+  <div class="loading-logo">✦ SKILL KIT SP SỐ</div>
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- =====================================================
+     LOGIN SCREEN
+     ===================================================== -->
+<div id="login-screen" class="portal-login" style="display:none;position:relative;overflow:hidden">
+  <!-- Background orbs -->
+  <div class="orb orb-purple" style="width:400px;height:400px;top:-100px;left:-100px"></div>
+  <div class="orb orb-gold" style="width:300px;height:300px;bottom:-50px;right:-50px"></div>
+
+  <div class="login-card" style="position:relative;z-index:1">
+    <div class="login-header">
+      <div class="login-logo">✦</div>
+      <h1 class="login-title">Chào Mừng Trở Lại!</h1>
+      <p class="login-subtitle">Đăng nhập để tiếp tục hành trình học của bạn</p>
+    </div>
+
+    <form class="login-form" id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="login-email">📧 Email của bạn</label>
+        <input type="email" id="login-email" class="form-input" placeholder="example@email.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-code">🔑 Mã Truy Cập Khóa Học</label>
+        <input type="text" id="login-code" class="form-input" placeholder="VD: DEMO-2025" style="text-transform:uppercase;letter-spacing:0.08em" required />
+      </div>
+
+      <div class="alert alert-info" style="font-size:0.8rem">
+        💡 <strong>Demo:</strong> Nhập bất kỳ email + mã <strong>DEMO-2025</strong> để trải nghiệm
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" id="login-btn" style="width:100%;justify-content:center">
+        🚀 Vào Học Ngay
+      </button>
+    </form>
+
+    <div style="text-align:center;margin-top:var(--space-lg);font-size:0.85rem;color:var(--text-muted)">
+      Chưa có khóa học? <a href="index.html" style="color:var(--text-accent);font-weight:600">Đăng ký tại đây →</a>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     PORTAL APP
+     ===================================================== -->
+<div id="portal-app" class="portal-layout" style="display:none;height:100vh;transition:opacity 0.4s ease">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="navbar-logo" style="font-size:1rem">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:0.9rem">✦</div>
+        <span class="text-gradient font-display" style="font-weight:800">SKILL KIT SP SỐ</span>
+      </a>
+    </div>
+
+    <!-- Progress -->
+    <div class="sidebar-progress-wrap">
+      <div class="sidebar-progress-title">
+        <span>Tiến độ tổng thể</span>
+        <span id="sidebar-progress-pct" style="color:var(--text-accent)">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="sidebar-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- AI Studio quick link -->
+    <div style="padding:var(--space-md) var(--space-md) 0">
+      <div class="sidebar-module-header" id="sidebar-studio-btn" style="cursor:pointer;border-radius:var(--radius-sm)">
+        <div class="sidebar-module-icon" style="background:linear-gradient(135deg,#F59E0B,#D97706)">🧰</div>
+        <span>AI Studio – Đóng Gói</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <!-- Rendered by JS -->
+      <div style="padding:var(--space-lg);color:var(--text-muted);font-size:0.85rem;text-align:center">Đang tải...</div>
+    </nav>
+
+    <!-- Footer -->
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-sm" onclick="portalLogout()" style="width:100%;justify-content:center">
+        🚪 Đăng Xuất
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="portal-main" style="height:100vh;overflow-y:auto">
+
+    <!-- Topbar -->
+    <div class="portal-topbar">
+      <div class="portal-breadcrumb">
+        <span style="color:var(--text-muted)">📚 Khóa Học</span>
+        <span>›</span>
+        <span id="lesson-breadcrumb">Tổng Quan</span>
+      </div>
+      <div class="portal-actions">
+        <span style="font-size:0.8rem;color:var(--text-muted)">⭐ <span id="portal-user-email"></span></span>
+        <a href="index.html" class="btn btn-ghost btn-sm">🏠 Trang Chủ</a>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dash-content" style="padding:var(--space-xl)">
+      <div style="margin-bottom:var(--space-xl)">
+        <h1 style="font-size:1.6rem;font-weight:800;margin-bottom:8px">👋 Chào Mừng Trở Lại!</h1>
+        <p style="color:var(--text-muted)">Tiếp tục học hôm nay để sớm đạt mục tiêu của bạn</p>
+      </div>
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Lesson View -->
+    <div id="lesson-content" style="display:none">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- AI Studio View -->
+    <div id="studio-content" style="display:none;padding:var(--space-xl)">
+      <!-- Rendered by JS -->
+    </div>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Show portal email after login
+    const email = localStorage.getItem('skillkit_portal')
+      ? JSON.parse(localStorage.getItem('skillkit_portal')).userEmail
+      : '';
+    const emailEl = document.getElementById('portal-user-email');
+    if (emailEl && email) emailEl.textContent = email;
+  });
+</script>
+</body>
+</html>

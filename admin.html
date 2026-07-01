@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – SKILL KIT SP SỐ</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="portal.css" />
+  <style>
+    /* Admin-specific extras */
+    .chart-wrap { padding-bottom: 32px; }
+    .mini-chart {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 60px;
+    }
+    .mini-bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: var(--gradient-primary);
+      opacity: 0.6;
+      min-height: 4px;
+    }
+    .content-editor {
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      min-height: 120px;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      outline: none;
+      resize: vertical;
+      width: 100%;
+      font-family: var(--font-body);
+    }
+    .content-editor:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+    @media (max-width: 1024px) {
+      .two-col-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-page="admin" style="overflow:hidden">
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loading-screen">
+  <div class="loading-logo">⚙️ Admin Panel</div>
+  <div class="loading-spinner"></div>
+</div>
+
+<!-- =====================================================
+     ADMIN LOGIN
+     ===================================================== -->
+<div id="admin-login" class="portal-login" style="display:none;position:relative;overflow:hidden">
+  <div class="orb orb-purple" style="width:350px;height:350px;top:-80px;right:-80px"></div>
+  <div class="orb orb-gold" style="width:250px;height:250px;bottom:-60px;left:-60px"></div>
+
+  <div class="login-card" style="position:relative;z-index:1">
+    <div class="login-header">
+      <div class="login-logo" style="background:linear-gradient(135deg,#F59E0B,#7C3AED)">⚙️</div>
+      <h1 class="login-title">Admin Dashboard</h1>
+      <p class="login-subtitle">Quản lý khóa học SKILL KIT SP SỐ</p>
+    </div>
+
+    <form class="login-form" id="admin-login-form">
+      <div class="form-group">
+        <label class="form-label" for="admin-user">👤 Tên đăng nhập</label>
+        <input type="text" id="admin-user" class="form-input" placeholder="admin" value="admin" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="admin-pass">🔒 Mật khẩu</label>
+        <input type="password" id="admin-pass" class="form-input" placeholder="••••••••••••" value="skillkit2025" />
+      </div>
+      <div class="alert alert-warning" style="font-size:0.8rem">
+        🔐 <strong>Demo:</strong> User: <code>admin</code> / Pass: <code>skillkit2025</code>
+      </div>
+      <button type="submit" id="admin-login-btn" class="btn btn-gold btn-lg" style="width:100%;justify-content:center">
+        ⚡ Đăng Nhập Admin
+      </button>
+    </form>
+
+    <div style="text-align:center;margin-top:var(--space-lg)">
+      <a href="index.html" style="font-size:0.85rem;color:var(--text-muted)">← Về Trang Chủ</a>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     ADMIN APP
+     ===================================================== -->
+<div id="admin-app" class="admin-layout" style="display:none;height:100vh;transition:opacity 0.4s ease">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <div class="navbar-logo" style="font-size:0.95rem">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:0.9rem;background:linear-gradient(135deg,#F59E0B,#7C3AED)">⚙️</div>
+        <div>
+          <div class="text-gradient font-display" style="font-weight:800;font-size:0.9rem">Admin Panel</div>
+          <div style="font-size:0.7rem;color:var(--text-muted)">SKILL KIT SP SỐ</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <div class="admin-nav-section">
+        <div class="admin-nav-label">Tổng Quan</div>
+        <div class="admin-nav-item active" data-section="overview" id="nav-overview">
+          <div class="admin-nav-item-icon">📊</div>
+          Dashboard
+        </div>
+      </div>
+
+      <div class="admin-nav-section">
+        <div class="admin-nav-label">Quản Lý</div>
+        <div class="admin-nav-item" data-section="students" id="nav-students">
+          <div class="admin-nav-item-icon">👥</div>
+          Học Viên
+          <span class="admin-nav-badge">8</span>
+        </div>
+        <div class="admin-nav-item" data-section="content" id="nav-content">
+          <div class="admin-nav-item-icon">📚</div>
+          Nội Dung Khóa Học
+        </div>
+        <div class="admin-nav-item" data-section="codes" id="nav-codes">
+          <div class="admin-nav-item-icon">🔑</div>
+          Mã Truy Cập
+        </div>
+      </div>
+
+      <div class="admin-nav-section">
+        <div class="admin-nav-label">Hệ Thống</div>
+        <div class="admin-nav-item" data-section="settings" id="nav-settings">
+          <div class="admin-nav-item-icon">⚙️</div>
+          Cài Đặt
+        </div>
+      </div>
+    </nav>
+
+    <div style="padding:var(--space-md);border-top:1px solid var(--border-subtle)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-md);padding:var(--space-sm)">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem">A</div>
+        <div>
+          <div style="font-size:0.85rem;font-weight:600">Administrator</div>
+          <div style="font-size:0.72rem;color:var(--text-muted)">admin@skillkitsoso.vn</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="adminLogout()" style="width:100%;justify-content:center">
+        🚪 Đăng Xuất
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main" style="height:100vh;overflow-y:auto">
+
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <div id="admin-page-title" class="admin-page-title">📊 Tổng Quan</div>
+      <div style="display:flex;align-items:center;gap:var(--space-md)">
+        <span style="font-size:0.8rem;color:var(--text-muted)" id="current-time"></span>
+        <a href="index.html" class="btn btn-ghost btn-sm" target="_blank">🌐 Xem Landing Page</a>
+        <a href="courses.html" class="btn btn-ghost btn-sm" target="_blank">🎓 Xem Portal Học</a>
+      </div>
+    </div>
+
+    <div class="admin-content">
+
+      <!-- =====================================================
+           OVERVIEW SECTION
+           ===================================================== -->
+      <div class="admin-section active" id="admin-overview">
+        <!-- Stats Row -->
+        <div class="admin-stats-row">
+          <div class="admin-stat-card purple">
+            <div class="admin-stat-label">Tổng Học Viên</div>
+            <div class="admin-stat-value">8</div>
+            <div class="admin-stat-change up">↑ +3 tuần này</div>
+          </div>
+          <div class="admin-stat-card gold">
+            <div class="admin-stat-label">Doanh Thu Tháng Này</div>
+            <div class="admin-stat-value">35.7M₫</div>
+            <div class="admin-stat-change up">↑ +18% so tháng trước</div>
+          </div>
+          <div class="admin-stat-card green">
+            <div class="admin-stat-label">Tiến Độ Trung Bình</div>
+            <div class="admin-stat-value">73%</div>
+            <div class="admin-stat-change up">↑ Tốt</div>
+          </div>
+          <div class="admin-stat-card blue">
+            <div class="admin-stat-label">Đã Hoàn Thành</div>
+            <div class="admin-stat-value">2</div>
+            <div class="admin-stat-change up">↑ 25% tổng số</div>
+          </div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="two-col-grid" style="margin-bottom:var(--space-xl)">
+          <!-- Revenue Chart -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <div class="admin-table-title">📈 Doanh Thu Theo Tháng (×100K₫)</div>
+            </div>
+            <div style="padding:var(--space-lg)">
+              <div class="chart-wrap" id="revenue-chart" style="height:180px;padding-bottom:28px"></div>
+            </div>
+          </div>
+
+          <!-- Module Progress -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <div class="admin-table-title">📚 Tiến Độ Theo Module</div>
+            </div>
+            <div style="padding:var(--space-lg)">
+              <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+                    <span>🎯 Module 1 – Nền Tảng</span><span>89%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:89%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+                    <span>🎨 Module 2 – Thiết Kế</span><span>76%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:76%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+                    <span>📦 Module 3 – Đóng Gói</span><span>68%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+                    <span>📣 Module 4 – Marketing</span><span>54%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:54%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+                    <span>🚀 Module 5 – Scale Up</span><span>31%</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:31%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Students -->
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <div class="admin-table-title">👥 Học Viên Gần Đây</div>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('nav-students').click()">Xem tất cả →</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Học Viên</th>
+                <th>Tiến Độ</th>
+                <th>Trạng Thái</th>
+              </tr>
+            </thead>
+            <tbody id="recent-students">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           STUDENTS SECTION
+           ===================================================== -->
+      <div class="admin-section" id="admin-students">
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <div class="admin-table-title">👥 Danh Sách Học Viên</div>
+            <div class="admin-table-actions">
+              <div class="search-input-wrap">
+                <input type="text" id="student-search" placeholder="Tìm kiếm học viên..." />
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="addStudent()">+ Thêm Học Viên</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Học Viên</th>
+                <th>Mã Truy Cập</th>
+                <th>Tiến Độ</th>
+                <th>Ngày Tham Gia</th>
+                <th>Trạng Thái</th>
+                <th>Hành Động</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           CONTENT SECTION
+           ===================================================== -->
+      <div class="admin-section" id="admin-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xl)">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:4px">📚 Quản Lý Nội Dung</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted)">5 Module · 22 Bài giảng</p>
+          </div>
+          <button class="btn btn-primary btn-sm">+ Thêm Module Mới</button>
+        </div>
+
+        <div id="content-list">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Add Lesson Form -->
+        <div class="admin-table-wrap" style="margin-top:var(--space-xl)">
+          <div class="admin-table-header">
+            <div class="admin-table-title">➕ Thêm Bài Học Mới</div>
+          </div>
+          <div style="padding:var(--space-xl)">
+            <div class="two-col-grid">
+              <div class="form-group">
+                <label class="form-label">Thuộc Module</label>
+                <select class="form-input" id="new-lesson-module">
+                  <option value="1">Module 1 – Nền Tảng SP Số</option>
+                  <option value="2">Module 2 – Thiết Kế</option>
+                  <option value="3">Module 3 – Đóng Gói</option>
+                  <option value="4">Module 4 – Marketing</option>
+                  <option value="5">Module 5 – Scale Up</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Thời Lượng</label>
+                <input type="text" class="form-input" id="new-lesson-duration" placeholder="VD: 25:30" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:var(--space-md)">
+              <label class="form-label">Tên Bài Học</label>
+              <input type="text" class="form-input" id="new-lesson-title" placeholder="Nhập tên bài học..." />
+            </div>
+            <div class="form-group" style="margin-top:var(--space-md)">
+              <label class="form-label">Mô Tả</label>
+              <textarea class="content-editor" id="new-lesson-desc" placeholder="Mô tả nội dung bài học..." rows="4"></textarea>
+            </div>
+            <div style="margin-top:var(--space-lg)">
+              <button class="btn btn-primary" onclick="addNewLesson()">💾 Lưu Bài Học</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           ACCESS CODES SECTION
+           ===================================================== -->
+      <div class="admin-section" id="admin-codes">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xl)">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:4px">🔑 Quản Lý Mã Truy Cập</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted)">Tạo và quản lý mã kích hoạt cho học viên</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="generateNewCode()">⚡ Tạo Mã Mới</button>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Code List -->
+          <div class="code-generator">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:var(--space-sm)">📋 Danh Sách Mã</h3>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-md)">Click 📋 để sao chép mã</p>
+            <div class="code-list" id="code-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Bulk Generate -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <div class="admin-table-title">⚡ Tạo Mã Hàng Loạt</div>
+            </div>
+            <div style="padding:var(--space-xl)">
+              <div class="form-group" style="margin-bottom:var(--space-md)">
+                <label class="form-label">Số Lượng Mã</label>
+                <input type="number" class="form-input" id="bulk-count" value="10" min="1" max="100" />
+              </div>
+              <div class="form-group" style="margin-bottom:var(--space-xl)">
+                <label class="form-label">Tiền Tố Mã</label>
+                <input type="text" class="form-input" id="bulk-prefix" value="SKS-" placeholder="SKS-" />
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="bulkGenerateCodes()">
+                ⚡ Tạo Hàng Loạt
+              </button>
+              <div id="bulk-result" style="margin-top:var(--space-lg);display:none">
+                <div class="alert alert-success">✅ Đã tạo mã thành công!</div>
+                <textarea class="form-input" id="bulk-codes-output" rows="6" readonly style="margin-top:var(--space-sm);font-family:monospace;font-size:0.8rem"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="admin-stats-row" style="margin-top:var(--space-xl)">
+          <div class="admin-stat-card purple">
+            <div class="admin-stat-label">Tổng Mã</div>
+            <div class="admin-stat-value" id="total-codes">4</div>
+          </div>
+          <div class="admin-stat-card green">
+            <div class="admin-stat-label">Đã Sử Dụng</div>
+            <div class="admin-stat-value" id="used-codes">2</div>
+          </div>
+          <div class="admin-stat-card gold">
+            <div class="admin-stat-label">Chưa Dùng</div>
+            <div class="admin-stat-value" id="unused-codes">2</div>
+          </div>
+          <div class="admin-stat-card blue">
+            <div class="admin-stat-label">Tỷ Lệ Dùng</div>
+            <div class="admin-stat-value">50%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SETTINGS SECTION
+           ===================================================== -->
+      <div class="admin-section" id="admin-settings">
+        <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:var(--space-xl)">⚙️ Cài Đặt Hệ Thống</h2>
+
+        <div class="two-col-grid">
+          <!-- Course Settings -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <div class="admin-table-title">📚 Thông Tin Khóa Học</div>
+            </div>
+            <div style="padding:var(--space-xl)">
+              <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+                <div class="form-group">
+                  <label class="form-label">Tên Khóa Học</label>
+                  <input type="text" class="form-input" value="SKILL KIT SP SỐ" id="setting-course-name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mô Tả Ngắn</label>
+                  <input type="text" class="form-input" value="Thiết kế & Kinh doanh Sản phẩm Số" id="setting-course-desc" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Giá Khóa Học</label>
+                  <input type="text" class="form-input" value="1.990.000₫" id="setting-price" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Liên Hệ</label>
+                  <input type="email" class="form-input" value="hello@skillkitsoso.vn" id="setting-email" />
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="saveSettings()">💾 Lưu Cài Đặt</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <div class="admin-table-title">🔒 Bảo Mật</div>
+            </div>
+            <div style="padding:var(--space-xl)">
+              <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+                <div class="form-group">
+                  <label class="form-label">Mật Khẩu Admin Hiện Tại</label>
+                  <input type="password" class="form-input" placeholder="Nhập mật khẩu cũ..." id="old-pass" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mật Khẩu Mới</label>
+                  <input type="password" class="form-input" placeholder="Nhập mật khẩu mới..." id="new-pass" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Xác Nhận Mật Khẩu Mới</label>
+                  <input type="password" class="form-input" placeholder="Nhập lại mật khẩu mới..." id="confirm-pass" />
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="changePassword()">🔑 Đổi Mật Khẩu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="admin-table-wrap" style="margin-top:var(--space-lg)">
+          <div class="admin-table-header">
+            <div class="admin-table-title">🔔 Thông Báo</div>
+          </div>
+          <div style="padding:var(--space-xl)">
+            <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+              <label style="display:flex;align-items:center;gap:var(--space-md);cursor:pointer">
+                <input type="checkbox" checked style="width:20px;height:20px;accent-color:var(--primary)" />
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Email khi có học viên mới đăng ký</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted)">Nhận email mỗi khi có đơn hàng mới</div>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:var(--space-md);cursor:pointer">
+                <input type="checkbox" checked style="width:20px;height:20px;accent-color:var(--primary)" />
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Báo cáo tuần hàng tuần</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted)">Gửi báo cáo tổng hợp mỗi thứ Hai</div>
+                </div>
+              </label>
+              <label style="display:flex;align-items:center;gap:var(--space-md);cursor:pointer">
+                <input type="checkbox" style="width:20px;height:20px;accent-color:var(--primary)" />
+                <div>
+                  <div style="font-weight:600;font-size:0.9rem">Thông báo học viên không hoạt động</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted)">Cảnh báo khi học viên không học 7+ ngày</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="admin-table-wrap" style="margin-top:var(--space-lg);border-color:rgba(239,68,68,0.2)">
+          <div class="admin-table-header" style="border-bottom-color:rgba(239,68,68,0.1)">
+            <div class="admin-table-title" style="color:#FCA5A5">⚠️ Vùng Nguy Hiểm</div>
+          </div>
+          <div style="padding:var(--space-xl)">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-md)">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem">Xóa tất cả dữ liệu demo</div>
+                <div style="font-size:0.8rem;color:var(--text-muted)">Xóa toàn bộ dữ liệu học viên demo (không thể phục hồi)</div>
+              </div>
+              <button class="btn btn-sm" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#FCA5A5"
+                onclick="if(confirm('Bạn có chắc không?')) showPortalAlert('Đã xóa dữ liệu demo!','success')">
+                🗑️ Xóa Dữ Liệu Demo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.admin-content -->
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Update clock
+  function updateClock() {
+    const el = document.getElementById('current-time');
+    if (el) el.textContent = new Date().toLocaleString('vi-VN', {
+      weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Additional admin functions
+  function addNewLesson() {
+    const title = document.getElementById('new-lesson-title').value;
+    const module = document.getElementById('new-lesson-module').value;
+    const duration = document.getElementById('new-lesson-duration').value;
+    if (!title) { showPortalAlert('Vui lòng nhập tên bài học!', 'warning'); return; }
+    showPortalAlert(`✅ Đã thêm bài học "${title}" vào Module ${module}!`, 'success');
+    document.getElementById('new-lesson-title').value = '';
+    document.getElementById('new-lesson-duration').value = '';
+    document.getElementById('new-lesson-desc').value = '';
+  }
+
+  function bulkGenerateCodes() {
+    const count = parseInt(document.getElementById('bulk-count').value) || 10;
+    const prefix = document.getElementById('bulk-prefix').value || 'SKS-';
+    const codes = [];
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    for (let i = 0; i < count; i++) {
+      let code = prefix;
+      for (let j = 0; j < 5; j++) code += chars[Math.floor(Math.random() * chars.length)];
+      codes.push(code);
+    }
+    const result = document.getElementById('bulk-result');
+    const output = document.getElementById('bulk-codes-output');
+    result.style.display = 'block';
+    output.value = codes.join('\n');
+    showPortalAlert(`✅ Đã tạo ${count} mã truy cập!`, 'success');
+  }
+
+  function saveSettings() {
+    showPortalAlert('✅ Đã lưu cài đặt thành công!', 'success');
+  }
+
+  function changePassword() {
+    const oldPass = document.getElementById('old-pass').value;
+    const newPass = document.getElementById('new-pass').value;
+    const confirmPass = document.getElementById('confirm-pass').value;
+
+    if (!oldPass || !newPass || !confirmPass) {
+      showPortalAlert('Vui lòng điền đầy đủ thông tin!', 'warning'); return;
+    }
+    if (newPass !== confirmPass) {
+      showPortalAlert('Mật khẩu mới không khớp!', 'warning'); return;
+    }
+    if (oldPass !== 'skillkit2025') {
+      showPortalAlert('Mật khẩu cũ không đúng!', 'warning'); return;
+    }
+    showPortalAlert('✅ Đổi mật khẩu thành công!', 'success');
+    document.getElementById('old-pass').value = '';
+    document.getElementById('new-pass').value = '';
+    document.getElementById('confirm-pass').value = '';
+  }
+</script>
+</body>
+</html>
