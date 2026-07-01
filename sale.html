@@ -7,39 +7,117 @@
   <meta name="description" content="Trọn bộ Skill Kit SP Số + 4 quà tặng giá trị hơn 20 triệu, chỉ hôm nay 149.000₫" />
   <link rel="stylesheet" href="style.css" />
   <style>
+    :root {
+      --s-red: #FF3B30;
+      --s-orange: #FF7A00;
+      --s-yellow: #FFC700;
+      --s-pink: #FF2D78;
+      --s-green: #00C853;
+      --s-purple: #7C3AED;
+      --s-dark: #1A1A2E;
+      --s-bg: #FFF9F2;
+      --s-muted: #766F80;
+      --s-hero-gradient: linear-gradient(135deg, #FF3B30 0%, #FF7A00 55%, #FFC700 100%);
+      --s-shadow-pop: 0 14px 30px rgba(255, 122, 0, 0.35);
+    }
+
+    body { background: var(--s-bg) !important; color: var(--s-dark) !important; }
+
+    .loading-screen { background: var(--s-hero-gradient) !important; }
+    .loading-logo { color: #fff !important; }
+
+    /* Topbar */
     .sale-topbar {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(8,8,18,0.92); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(16px);
+      border-bottom: 2px solid #FFE1B8;
       padding: 12px var(--space-lg);
       display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
     }
-    .sale-topbar-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-family: var(--font-display); }
-    .sale-topbar-logo .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
-    .sale-countdown-badge { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--accent-light); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); padding: 6px 14px; border-radius: var(--radius-full); }
+    .sale-topbar-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-family: var(--font-display); color: var(--s-dark) !important; }
+    .sale-topbar-logo .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--s-hero-gradient); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .sale-countdown-badge { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; color: #fff; background: var(--s-red); padding: 7px 16px; border-radius: var(--radius-full); box-shadow: 0 4px 14px rgba(255,59,48,0.4); }
+
+    /* Hero */
+    .hero-band { background: var(--s-hero-gradient); padding: var(--space-3xl) 0 var(--space-2xl); position: relative; overflow: hidden; }
+    .hero-band::before, .hero-band::after {
+      content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.18);
+    }
+    .hero-band::before { width: 260px; height: 260px; top: -80px; right: -60px; }
+    .hero-band::after { width: 180px; height: 180px; bottom: -60px; left: -40px; }
+
+    .sticker {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.85rem;
+      background: #fff; color: var(--s-red); padding: 8px 20px; border-radius: var(--radius-full);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15); transform: rotate(-2deg);
+    }
+
+    .hero-title-bright { font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: #fff; margin: var(--space-lg) 0; text-shadow: 0 4px 16px rgba(0,0,0,0.2); line-height: 1.25; }
+    .hero-title-bright .pop { color: var(--s-yellow); -webkit-text-stroke: 1px rgba(0,0,0,0.05); }
+    .hero-desc-bright { color: rgba(255,255,255,0.95); font-size: 1.05rem; max-width: 600px; margin: 0 auto; line-height: 1.7; }
 
     .price-block { text-align: center; margin: var(--space-xl) 0; }
-    .price-old { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
-    .price-new { font-family: var(--font-display); font-size: 3.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; }
-    .price-badge-off { display: inline-block; margin-top: 6px; font-size: 0.85rem; font-weight: 700; color: #6EE7B7; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 4px 14px; border-radius: var(--radius-full); }
+    .price-old { font-size: 1.1rem; color: rgba(255,255,255,0.75); text-decoration: line-through; }
+    .price-new { font-family: var(--font-display); font-size: 4rem; font-weight: 900; color: #fff; line-height: 1; text-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+    .price-badge-off { display: inline-block; margin-top: 10px; font-size: 0.9rem; font-weight: 800; color: var(--s-dark); background: var(--s-yellow); padding: 6px 18px; border-radius: var(--radius-full); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
 
-    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg); }
-    .trust-item { font-size: 0.85rem; color: var(--text-secondary); }
+    .btn-buy-now {
+      display: inline-flex; align-items: center; gap: 10px; justify-content: center;
+      font-family: var(--font-display); font-weight: 800; font-size: 1.15rem;
+      color: var(--s-dark); background: linear-gradient(135deg, #FFE066, var(--s-yellow));
+      padding: 18px 42px; border-radius: var(--radius-full); text-decoration: none;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.25); transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+      animation: buyPulse 1.8s ease-in-out infinite;
+    }
+    .btn-buy-now:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 40px rgba(0,0,0,0.3); }
+    @keyframes buyPulse { 0%,100% { box-shadow: 0 14px 34px rgba(0,0,0,0.25); } 50% { box-shadow: 0 14px 34px rgba(0,0,0,0.25), 0 0 0 10px rgba(255,255,255,0.15); } }
+
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-xl); }
+    .trust-item { font-size: 0.85rem; font-weight: 700; color: #fff; background: rgba(255,255,255,0.18); padding: 8px 16px; border-radius: var(--radius-full); }
+
+    /* Bonus section */
+    .bonus-section { background: var(--s-bg); padding: var(--space-3xl) 0; }
+    .bonus-header-badge { display: inline-block; background: var(--s-purple); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 8px 20px; border-radius: var(--radius-full); }
+    .bonus-header-title { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--s-dark); margin: var(--space-md) 0 var(--space-2xl); text-align: center; }
 
     .bonus-grid { display: flex; flex-direction: column; gap: var(--space-lg); max-width: 760px; margin: 0 auto; }
-    .bonus-card { display: flex; gap: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border-subtle); }
-    .bonus-icon { width: 56px; height: 56px; flex-shrink: 0; border-radius: var(--radius-md); background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
-    .bonus-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 4px; }
-    .bonus-value { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; }
-    .bonus-value strike { color: var(--text-muted); }
-    .bonus-value .free { color: #6EE7B7; font-weight: 700; }
-    .bonus-preview-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .bonus-preview-links a { font-size: 0.75rem; color: var(--text-accent); background: rgba(124,58,237,0.1); border: 1px solid var(--border-accent); padding: 4px 10px; border-radius: var(--radius-full); text-decoration: none; }
-    .bonus-preview-links a:hover { background: rgba(124,58,237,0.2); }
+    .bonus-card {
+      display: flex; gap: var(--space-lg); padding: var(--space-lg); border-radius: var(--radius-lg);
+      background: #fff; border: 2px solid #FFE8CC; box-shadow: 0 10px 26px rgba(255,122,0,0.08);
+      transition: all 0.25s ease;
+    }
+    .bonus-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(255,122,0,0.16); border-color: var(--s-orange); }
+    .bonus-card:nth-child(1) .bonus-icon { background: linear-gradient(135deg, #FF3B30, #FF7A00); }
+    .bonus-card:nth-child(2) .bonus-icon { background: linear-gradient(135deg, #7C3AED, #FF2D78); }
+    .bonus-card:nth-child(3) .bonus-icon { background: linear-gradient(135deg, #00C853, #06B6D4); }
+    .bonus-card:nth-child(4) .bonus-icon { background: linear-gradient(135deg, #FFC700, #FF7A00); }
 
-    .total-value-banner { text-align: center; max-width: 760px; margin: var(--space-xl) auto 0; padding: var(--space-lg); border-radius: var(--radius-lg); border: 1px dashed var(--border-accent); background: rgba(124,58,237,0.06); }
+    .bonus-icon { width: 60px; height: 60px; flex-shrink: 0; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 18px rgba(0,0,0,0.15); }
+    .bonus-title { font-weight: 800; font-size: 1.1rem; margin-bottom: 6px; color: var(--s-dark); }
+    .bonus-value { font-size: 0.85rem; color: var(--s-muted); margin-bottom: 8px; }
+    .bonus-value strike { color: var(--s-muted); }
+    .bonus-value .free { color: var(--s-green); font-weight: 800; background: rgba(0,200,83,0.1); padding: 2px 10px; border-radius: var(--radius-full); margin-left: 4px; }
+    .bonus-desc { font-size: 0.88rem; color: var(--s-muted); line-height: 1.6; }
+    .bonus-preview-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .bonus-preview-links a { font-size: 0.75rem; font-weight: 700; color: var(--s-red); background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.25); padding: 5px 12px; border-radius: var(--radius-full); text-decoration: none; }
+    .bonus-preview-links a:hover { background: var(--s-red); color: #fff; }
 
-    .payment-card { max-width: 380px; margin: 0 auto; background: #fff; color: #1A1A2E; border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-glow); }
+    .total-value-banner {
+      text-align: center; max-width: 760px; margin: var(--space-2xl) auto 0; padding: var(--space-xl);
+      border-radius: var(--radius-xl); background: var(--s-hero-gradient); color: #fff;
+      box-shadow: var(--s-shadow-pop);
+    }
+    .total-value-banner .label { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; opacity: 0.9; margin-bottom: 8px; }
+    .total-value-banner .sum { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; }
+    .total-value-banner .today { margin-top: 10px; font-size: 1.05rem; font-weight: 700; }
+    .total-value-banner .today strong { color: var(--s-yellow); font-size: 1.3rem; }
+
+    /* Payment section */
+    .payment-section { background: linear-gradient(180deg, #FFF3E0, #FFF9F2); padding: var(--space-3xl) 0; }
+    .payment-header-title { font-family: var(--font-display); font-size: 2rem; font-weight: 800; text-align: center; color: var(--s-dark); margin: var(--space-md) 0 6px; }
+    .payment-header-sub { text-align: center; color: var(--s-muted); margin-bottom: var(--space-2xl); }
+
+    .payment-card { max-width: 380px; margin: 0 auto; background: #fff; color: #1A1A2E; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 20px 50px rgba(255,122,0,0.25); border: 3px solid var(--s-yellow); }
     .payment-card-header { text-align: center; padding: var(--space-lg) var(--space-lg) var(--space-md); font-size: 1rem; font-weight: 700; color: #444; }
     .payment-card-account { text-align: center; padding: 0 var(--space-lg) var(--space-md); border-bottom: 1px solid #eee; }
     .payment-card-account .name { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
@@ -51,24 +129,55 @@
     .payment-card-qr img { width: 100%; max-width: 260px; border-radius: 12px; border: 1px solid #eee; }
     .payment-card-qr-fallback { width: 100%; max-width: 260px; aspect-ratio: 1; border: 2px dashed #ccc; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.78rem; color: #888; padding: var(--space-md); }
     .payment-card-amount { text-align: center; padding: var(--space-md) var(--space-lg) var(--space-xl); }
-    .payment-card-amount .amount { font-size: 1.6rem; font-weight: 800; color: #1A1A2E; }
+    .payment-card-amount .amount { font-size: 1.8rem; font-weight: 900; color: var(--s-red); }
     .payment-card-amount .note { font-size: 0.85rem; color: #777; margin-top: 4px; }
 
-    .payment-instructions { max-width: 460px; margin: var(--space-lg) auto 0; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8; text-align: center; }
-    .copy-account-btn { display: block; margin: var(--space-md) auto 0; }
+    .copy-account-btn {
+      display: block; margin: var(--space-lg) auto 0; font-weight: 700; color: var(--s-dark);
+      background: #fff; border: 2px solid var(--s-orange); padding: 12px 24px; border-radius: var(--radius-full);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .copy-account-btn:hover { background: var(--s-orange); color: #fff; }
 
-    .zalo-confirm-box { max-width: 460px; margin: var(--space-xl) auto 0; padding: var(--space-lg); border-radius: var(--radius-lg); background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.25); text-align: center; }
-    .zalo-confirm-box .step-label { font-size: 0.78rem; font-weight: 700; color: #6EE7B7; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-    .zalo-confirm-box p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: var(--space-md) }
-    .btn-zalo { background: #0068FF; color: #fff; }
-    .btn-zalo:hover { background: #0057D9; }
+    .payment-instructions { max-width: 460px; margin: var(--space-lg) auto 0; font-size: 0.9rem; font-weight: 700; color: var(--s-orange); line-height: 1.8; text-align: center; }
 
-    .sticky-buy-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: rgba(8,8,18,0.95); backdrop-filter: blur(16px); border-top: 1px solid var(--border-subtle); padding: 10px var(--space-lg); display: none; align-items: center; justify-content: space-between; gap: var(--space-md); }
+    .confirm-box { max-width: 460px; margin: var(--space-xl) auto 0; padding: var(--space-lg); border-radius: var(--radius-lg); text-align: center; }
+    .confirm-box.success { background: rgba(0,200,83,0.08); border: 2px solid var(--s-green); }
+    .confirm-box.fallback { background: #fff; border: 2px solid #FFE1B8; }
+    .confirm-box .step-label { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .confirm-box.success .step-label { color: var(--s-green); }
+    .confirm-box p { font-size: 0.9rem; color: var(--s-muted); margin-bottom: var(--space-md); }
+
+    .btn-pill-cta {
+      display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px;
+      font-weight: 800; font-size: 1rem; padding: 14px 20px; border-radius: var(--radius-full);
+      text-decoration: none; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.15); transition: all 0.2s ease;
+    }
+    .btn-pill-cta:hover { transform: translateY(-2px); }
+    .btn-pill-cta.green { background: linear-gradient(135deg, #00C853, #06B6D4); }
+    .btn-pill-cta.zalo { background: #0068FF; }
+
+    footer.sale-footer { background: var(--s-dark); color: rgba(255,255,255,0.6); }
+    footer.sale-footer a { color: rgba(255,255,255,0.8); }
+
+    /* Sticky mobile buy bar */
+    .sticky-buy-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      background: var(--s-dark); padding: 12px var(--space-lg);
+      display: none; align-items: center; justify-content: space-between; gap: var(--space-md);
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.25);
+    }
+    .sticky-buy-bar .price { color: var(--s-yellow); font-weight: 800; font-size: 1.1rem; }
+    .sticky-buy-bar a {
+      background: linear-gradient(135deg, #FFE066, var(--s-yellow)); color: var(--s-dark); font-weight: 800;
+      padding: 10px 22px; border-radius: var(--radius-full); text-decoration: none;
+    }
 
     @media (max-width: 720px) {
       .sticky-buy-bar { display: flex; }
-      body { padding-bottom: 70px; }
-      .price-new { font-size: 2.4rem; }
+      body { padding-bottom: 76px; }
+      .price-new { font-size: 2.8rem; }
+      .hero-title-bright { font-size: 1.7rem; }
     }
   </style>
 </head>
@@ -82,31 +191,31 @@
 
 <!-- Top bar -->
 <div class="sale-topbar">
-  <a href="index.html" class="sale-topbar-logo" style="text-decoration:none;color:var(--text-primary)">
+  <a href="index.html" class="sale-topbar-logo" style="text-decoration:none">
     <span class="icon">✦</span> SKILL KIT SP SỐ
   </a>
-  <div class="sale-countdown-badge">⏰ Ưu đãi kết thúc sau: <span id="countdown"></span></div>
+  <div class="sale-countdown-badge">⏰ Kết thúc sau: <span id="countdown"></span></div>
 </div>
 
 <!-- Hero / Offer -->
-<section class="section" style="padding-top:var(--space-2xl)">
-  <div class="container" style="max-width:720px;text-align:center">
-    <span class="badge badge-gold reveal">🔥 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
-    <h1 class="font-display reveal" style="font-size:2.2rem;font-weight:800;margin:var(--space-md) 0">
-      Trọn Bộ <span class="text-gradient">SKILL KIT SP SỐ</span><br>+ 4 Quà Tặng Giá Trị
+<section class="hero-band">
+  <div class="container" style="max-width:720px;text-align:center;position:relative;z-index:1">
+    <span class="sticker reveal">🔥 ƯU ĐÃI ĐẶC BIỆT HÔM NAY</span>
+    <h1 class="hero-title-bright reveal">
+      Trọn Bộ <span class="pop">SKILL KIT SP SỐ</span><br>+ 4 Quà Tặng Giá Trị
     </h1>
-    <p class="reveal" style="color:var(--text-secondary);font-size:1rem">
-      Đóng gói, thiết kế và bán sản phẩm số chuyên nghiệp — mua hôm nay nhận trọn bộ khóa học + 4 quà tặng công cụ AI trị giá gần <strong style="color:var(--text-primary)">15.000.000₫</strong>, hoàn toàn miễn phí.
+    <p class="hero-desc-bright reveal">
+      Đóng gói, thiết kế và bán sản phẩm số chuyên nghiệp — mua hôm nay nhận trọn bộ khóa học + 4 quà tặng công cụ AI trị giá gần <strong>15.000.000₫</strong>, hoàn toàn miễn phí.
     </p>
 
     <div class="price-block reveal">
       <div class="price-old">Giá trị thực: 5.999.999₫</div>
       <div class="price-new">149.000₫</div>
-      <span class="price-badge-off">Tiết kiệm 97%</span>
+      <span class="price-badge-off">⚡ Tiết kiệm 97%</span>
     </div>
 
-    <a href="#payment" class="btn btn-gold btn-lg btn-cta-pulse" style="justify-content:center">
-      👉 Thanh Toán Ngay – Xem Mã QR
+    <a href="#payment" class="btn-buy-now reveal">
+      👉 MUA NGAY HÔM NAY
     </a>
 
     <div class="trust-row reveal">
@@ -119,20 +228,20 @@
 </section>
 
 <!-- Bonus stack -->
-<section class="section" style="background:var(--bg-secondary)">
+<section class="bonus-section">
   <div class="container">
-    <div class="section-header reveal">
-      <span class="badge badge-primary">🎁 Ưu Đãi Kèm Theo</span>
-      <h2>Mua Hôm Nay Được Tặng Kèm<br>4 Quà Tặng Giá Trị</h2>
+    <div style="text-align:center" class="reveal">
+      <span class="bonus-header-badge">🎁 Ưu Đãi Kèm Theo</span>
     </div>
+    <h2 class="bonus-header-title reveal">Mua Hôm Nay Được Tặng Kèm<br>4 Quà Tặng Giá Trị</h2>
 
     <div class="bonus-grid">
       <div class="bonus-card reveal">
         <div class="bonus-icon">🤖</div>
         <div style="flex:1">
           <div class="bonus-title">Quà 1: Khóa Học Hệ Sinh Thái Gemini</div>
-          <div class="bonus-value"><strike>Giá trị: 5.000.000₫</strike> <span class="free">— Miễn phí</span></div>
-          <p style="font-size:0.85rem;color:var(--text-secondary)">Trọn bộ video hướng dẫn khai thác hệ sinh thái Gemini để tăng tốc quy trình tạo sản phẩm số.</p>
+          <div class="bonus-value"><strike>Giá trị: 5.000.000₫</strike><span class="free">Miễn phí</span></div>
+          <p class="bonus-desc">Trọn bộ video hướng dẫn khai thác hệ sinh thái Gemini để tăng tốc quy trình tạo sản phẩm số.</p>
           <div class="bonus-preview-links">
             <a href="https://youtu.be/VaMPk3gQjA8?si=QG7emEziBQ2d9Uri" target="_blank" rel="noopener">▶ Bài 1</a>
             <a href="https://youtu.be/VPCdSIPhW4A?si=J74ZkOP0laX-UXm8" target="_blank" rel="noopener">▶ Bài 2</a>
@@ -149,8 +258,8 @@
         <div class="bonus-icon">🎙️</div>
         <div style="flex:1">
           <div class="bonus-title">Quà 2: App Tạo Giọng Đọc AI</div>
-          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike> <span class="free">— Miễn phí</span></div>
-          <p style="font-size:0.85rem;color:var(--text-secondary)">Công cụ chuyển văn bản thành giọng đọc tự nhiên, dùng để lồng tiếng cho ebook, video, quảng cáo.</p>
+          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike><span class="free">Miễn phí</span></div>
+          <p class="bonus-desc">Công cụ chuyển văn bản thành giọng đọc tự nhiên, dùng để lồng tiếng cho ebook, video, quảng cáo.</p>
         </div>
       </div>
 
@@ -158,8 +267,8 @@
         <div class="bonus-icon">🧩</div>
         <div style="flex:1">
           <div class="bonus-title">Quà 3: Bộ 111 Trợ Lý AI</div>
-          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike> <span class="free">— Miễn phí</span></div>
-          <p style="font-size:0.85rem;color:var(--text-secondary)">Bộ sưu tập 111 prompt/trợ lý AI dựng sẵn phục vụ content, marketing, chăm sóc khách hàng.</p>
+          <div class="bonus-value"><strike>Giá trị: 3.000.000₫</strike><span class="free">Miễn phí</span></div>
+          <p class="bonus-desc">Bộ sưu tập 111 prompt/trợ lý AI dựng sẵn phục vụ content, marketing, chăm sóc khách hàng.</p>
         </div>
       </div>
 
@@ -167,30 +276,28 @@
         <div class="bonus-icon">🎬</div>
         <div style="flex:1">
           <div class="bonus-title">Quà 4: Quy Trình Tạo Video KOL AI</div>
-          <div class="bonus-value"><strike>Giá trị: 3.999.999₫</strike> <span class="free">— Miễn phí</span></div>
-          <p style="font-size:0.85rem;color:var(--text-secondary)">Quy trình từng bước tạo video KOL ảo bằng AI để quảng bá sản phẩm số không cần lộ diện.</p>
+          <div class="bonus-value"><strike>Giá trị: 3.999.999₫</strike><span class="free">Miễn phí</span></div>
+          <p class="bonus-desc">Quy trình từng bước tạo video KOL ảo bằng AI để quảng bá sản phẩm số không cần lộ diện.</p>
         </div>
       </div>
     </div>
 
     <div class="total-value-banner reveal">
-      <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:6px">TỔNG GIÁ TRỊ BẠN NHẬN ĐƯỢC</div>
-      <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:800">
-        5.999.999₫ + 5.000.000₫ + 3.000.000₫ + 3.000.000₫ + 3.999.999₫ = <span class="text-gradient">20.999.998₫</span>
-      </div>
-      <div style="margin-top:8px;font-size:0.95rem">Hôm nay bạn chỉ trả <strong style="color:var(--accent-light)">149.000₫</strong></div>
+      <div class="label">TỔNG GIÁ TRỊ BẠN NHẬN ĐƯỢC</div>
+      <div class="sum">5.999.999₫ + 5.000.000₫ + 3.000.000₫ + 3.000.000₫ + 3.999.999₫ = 20.999.998₫</div>
+      <div class="today">Hôm nay bạn chỉ trả <strong>149.000₫</strong></div>
     </div>
   </div>
 </section>
 
 <!-- Payment -->
-<section class="section" id="payment">
+<section class="payment-section" id="payment">
   <div class="container">
-    <div class="section-header reveal">
-      <span class="badge badge-gold">💳 Thanh Toán</span>
-      <h2>Quét Mã QR Để<br>Hoàn Tất Đơn Hàng</h2>
-      <p>Chuyển khoản đúng số tiền bên dưới để hệ thống xác nhận nhanh nhất</p>
+    <div style="text-align:center" class="reveal">
+      <span class="bonus-header-badge" style="background:var(--s-red)">💳 Thanh Toán</span>
     </div>
+    <h2 class="payment-header-title reveal">Quét Mã QR Để Hoàn Tất Đơn Hàng</h2>
+    <p class="payment-header-sub reveal">Chuyển khoản đúng số tiền bên dưới để hệ thống xác nhận tự động, nhanh nhất</p>
 
     <div class="payment-card reveal">
       <div class="payment-card-header">Scan mã để chuyển khoản</div>
@@ -203,7 +310,7 @@
         <span class="napas">napas 247</span>
       </div>
       <div class="payment-card-qr">
-        <img id="payment-qr-img" src=""
+        <img id="payment-qr-img"
              alt="Mã QR thanh toán 149.000 VND tới NGUYEN VAN PHUONG - TPBank 10199683271"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'payment-card-qr-fallback',textContent:'Không tải được mã QR (mất kết nối mạng). Vui lòng thử lại hoặc chuyển khoản thủ công theo số tài khoản bên dưới.'}))" />
       </div>
@@ -213,39 +320,39 @@
       </div>
     </div>
 
-    <button class="btn btn-secondary copy-account-btn" id="copy-account-btn">📋 Copy Số Tài Khoản: 10199683271 (TPBank)</button>
+    <button class="copy-account-btn" id="copy-account-btn">📋 Copy Số Tài Khoản: 10199683271 (TPBank)</button>
 
     <p class="payment-instructions" id="payment-status-text">
       🔄 Đang chờ chuyển khoản... hệ thống tự động kiểm tra mỗi 3 giây, không cần thao tác gì thêm.
     </p>
 
-    <div id="payment-success" class="zalo-confirm-box reveal" style="display:none;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.3)">
-      <div class="step-label" style="color:#6EE7B7">🎉 Thanh Toán Thành Công</div>
+    <div id="payment-success" class="confirm-box success reveal" style="display:none">
+      <div class="step-label">🎉 Thanh Toán Thành Công</div>
       <p>Hệ thống đã tự động xác nhận giao dịch của bạn. Mã truy cập khóa học + 4 quà tặng đã sẵn sàng.</p>
-      <a href="courses.html" class="btn btn-gold btn-lg" style="justify-content:center;width:100%">🚀 Vào Học Ngay</a>
+      <a href="courses.html" class="btn-pill-cta green">🚀 Vào Học Ngay</a>
     </div>
 
-    <div id="payment-manual-fallback" class="zalo-confirm-box reveal">
-      <div class="step-label">💬 Chuyển Khoản Xong Mà Chưa Thấy Xác Nhận?</div>
+    <div id="payment-manual-fallback" class="confirm-box fallback reveal">
+      <div class="step-label" style="color:var(--s-dark)">💬 Chuyển Khoản Xong Mà Chưa Thấy Xác Nhận?</div>
       <p>Chụp lại bill và gửi qua Zalo để admin duyệt thủ công trong vòng 5 phút.</p>
-      <a href="https://zalo.me/0988517761" target="_blank" rel="noopener" class="btn btn-zalo btn-lg" style="justify-content:center;width:100%">
+      <a href="https://zalo.me/0988517761" target="_blank" rel="noopener" class="btn-pill-cta zalo">
         💬 Gửi Bill Qua Zalo: 0988 517 761
       </a>
-      <p style="margin-top:var(--space-sm);font-size:0.78rem;color:var(--text-muted)">
-        Hoặc email <a href="mailto:hello@skillkitsoso.vn" style="color:var(--text-accent)">hello@skillkitsoso.vn</a>
+      <p style="margin-top:var(--space-sm);font-size:0.78rem;color:var(--s-muted)">
+        Hoặc email <a href="mailto:hello@skillkitsoso.vn" style="color:var(--s-red)">hello@skillkitsoso.vn</a>
       </p>
     </div>
   </div>
 </section>
 
-<footer style="padding:var(--space-xl) 0;text-align:center;color:var(--text-muted);font-size:0.8rem;border-top:1px solid var(--border-subtle)">
-  © 2026 SKILL KIT SP SỐ · <a href="index.html" style="color:var(--text-muted)">Về trang chủ</a>
+<footer class="sale-footer" style="padding:var(--space-xl) 0;text-align:center;font-size:0.8rem">
+  © 2026 SKILL KIT SP SỐ · <a href="index.html">Về trang chủ</a>
 </footer>
 
 <!-- Sticky mobile buy bar -->
 <div class="sticky-buy-bar">
-  <span style="font-weight:800">149.000₫</span>
-  <a href="#payment" class="btn btn-gold btn-sm">Thanh Toán Ngay</a>
+  <span class="price">149.000₫</span>
+  <a href="#payment">Thanh Toán Ngay</a>
 </div>
 
 <script src="app.js"></script>
